@@ -24,7 +24,6 @@ const userSchema = mongoose.Schema({
     type: String,
     required: true,
     trim: true,
-    unique: true
   },
 
   password: {
@@ -44,8 +43,6 @@ const userSchema = mongoose.Schema({
   },
 
   profileImage: String,
-
-  refreshToken: String,
 
   isActive: {
     type: Boolean,

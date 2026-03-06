@@ -1,0 +1,779 @@
+{
+  "info": {
+    "_postman_id": "670d8daa-9675-45a2-a3a8-eca58dc36743",
+    "name": "rolebase api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "35385365"
+  },
+  "item": [
+    {
+      "name": "http://localhost:8080/api/login",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"john@test.in\",\r\n    \"password\": \"12345\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/register",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhNmE3OWZjNGU1YThlZjQzOWE0ZWYiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzI3NzYzMTYsImV4cCI6MTc3Mjc3NjYxNn0.H4Jm-JiWxObeBWIpAdYcZyybyJ40cvgEdj4ZcZ_adVE",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "firstname",
+              "value": "john",
+              "type": "text",
+              "uuid": "c4223bf1-82ab-4ee7-8cbc-b3042e793e82"
+            },
+            {
+              "key": "lastname",
+              "value": "peter",
+              "type": "text",
+              "uuid": "dd58f8e4-af32-43c5-b435-2a662b17126a"
+            },
+            {
+              "key": "email",
+              "value": "john@test.in",
+              "type": "text",
+              "uuid": "238d4806-7d9a-4795-bdc7-ffd06ea8210f"
+            },
+            {
+              "key": "password",
+              "value": "12345",
+              "type": "text",
+              "uuid": "e3d31ada-0588-448f-8955-3381a9b88b19"
+            },
+            {
+              "key": "role",
+              "value": "admin",
+              "type": "text",
+              "uuid": "8bbd9dd5-112d-47e3-bb89-a7fe6a2c626e"
+            },
+            {
+              "key": "profileImage",
+              "type": "file",
+              "uuid": "b5c04672-9606-4d15-9a8b-88046465b23b",
+              "src": "postman-cloud:///1f1191e7-4e08-4320-a4ec-fe9a89db2802"
+            },
+            {
+              "key": "gender",
+              "value": "male",
+              "type": "text",
+              "uuid": "0f6a1a71-802e-4d66-8856-7cd2d8bae56b"
+            },
+            {
+              "key": "mobileNo",
+              "value": "1234567890",
+              "type": "text",
+              "uuid": "5f8406d5-6731-44d3-8021-c05cd5619298"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/admin/get-alladmin",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhNmE3OWZjNGU1YThlZjQzOWE0ZWYiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzI3NzY0MTYsImV4cCI6MTc3Mjc3NjcxNn0.sY-0VdTH7pTX9Xrox1jy9XJNvPFnZkRTRNUhWmo7o5Y",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/admin/get-alladmin",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "admin",
+            "get-alladmin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/admin/delete-admin/69aa6a79fc4e5a8ef439a4ef",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhNmI4Y2ZjNGU1YThlZjQzOWE0ZjUiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzI3NzcwMzIsImV4cCI6MTc3Mjc3NzMzMn0.TpHh3RAYhSwBmyhdx7jT3xPaP8pydimiRK1FPbqOTDk",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/admin/delete-admin/69aa6a79fc4e5a8ef439a4ef",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "admin",
+            "delete-admin",
+            "69aa6a79fc4e5a8ef439a4ef"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/admin/update-admin/69aa6a79fc4e5a8ef439a4ef",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhNmI4Y2ZjNGU1YThlZjQzOWE0ZjUiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzI3Nzc2NjYsImV4cCI6MTc3Mjc3Nzk2Nn0.jhHCfG4pxxftPkb-DKI8w16RKR9CLpuckPgrjeLkFlo",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "profileImage",
+              "type": "file",
+              "uuid": "94be9d4e-c664-41dc-8090-67515ffa557d",
+              "src": "postman-cloud:///1f112d28-8637-4e90-8dfe-c49b3ccc17ff"
+            },
+            {
+              "key": "mobileNo",
+              "value": "12345678925",
+              "type": "text",
+              "uuid": "09a58ccf-d010-48c7-8762-84387f3528c1"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/admin/update-admin/69aa6a79fc4e5a8ef439a4ef",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "admin",
+            "update-admin",
+            "69aa6a79fc4e5a8ef439a4ef"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/register",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhNmI4Y2ZjNGU1YThlZjQzOWE0ZjUiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzI3NzgzNjAsImV4cCI6MTc3Mjc3ODY2MH0.2iN3mV1s5lUs7HmQG_JTM-EnXXXyNLTb-juHuRkrg4M",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "firstname",
+              "value": "jolly",
+              "type": "text",
+              "uuid": "511312a5-618a-4c09-9c10-ea9fedb1a673"
+            },
+            {
+              "key": "lastname",
+              "value": "peter",
+              "type": "text",
+              "uuid": "1b32ad61-5de2-4ae1-9adb-6d582fcb2e49"
+            },
+            {
+              "key": "email",
+              "value": "jolly@test.in",
+              "type": "text",
+              "uuid": "f2921298-b0b1-43d4-86ae-5e1df4036762"
+            },
+            {
+              "key": "password",
+              "value": "12345",
+              "type": "text",
+              "uuid": "b94282be-4329-4b57-a44a-509ecf8e6df9"
+            },
+            {
+              "key": "mobileNo",
+              "value": "123456",
+              "type": "text",
+              "uuid": "6948b54e-d81c-4617-920f-6238416b83fa"
+            },
+            {
+              "key": "gender",
+              "value": "female",
+              "type": "text",
+              "uuid": "c2ffbd70-40b0-4fdf-8250-90b38ce7b032"
+            },
+            {
+              "key": "profileImage",
+              "type": "file",
+              "uuid": "a4c0c0b9-e59a-4a80-9dd4-86ca615c223c",
+              "src": "postman-cloud:///1f1191e7-4e08-4320-a4ec-fe9a89db2802"
+            },
+            {
+              "key": "role",
+              "value": "manager",
+              "type": "text",
+              "uuid": "fa2315c7-1f62-42bf-9545-e8f742f3dee3"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/manager/get-allmanager",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhNmI4Y2ZjNGU1YThlZjQzOWE0ZjUiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzI3Nzg0ODMsImV4cCI6MTc3Mjc3ODc4M30.xQ7kg03Ft0t7cG5L2ZjdI5nR6uCruty7pm2eePYHkP8",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/manager/get-allmanager",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "manager",
+            "get-allmanager"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/login",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"jolly@test.in\",\r\n    \"password\": \"12345\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/manager/get-allmanager",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhNzM4ZjM1ZjYxNzc4ODFjYWQyOWEiLCJyb2xlIjoibWFuYWdlciIsImlhdCI6MTc3Mjc4ODIzOCwiZXhwIjoxNzcyNzg4NTM4fQ.QlUUjhZOuZo5mLU0ePwJmDcIvEHnyYjjJqUz1lantQA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/manager/get-allmanager",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "manager",
+            "get-allmanager"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/manager/update-manager/69aa738f35f6177881cad29a",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhNzM4ZjM1ZjYxNzc4ODFjYWQyOWEiLCJyb2xlIjoibWFuYWdlciIsImlhdCI6MTc3Mjc4OTIyNCwiZXhwIjoxNzcyNzg5NTI0fQ.-_pYCDEGV5otwVsxhpFyXtultItH-N1je_vDFjbdTTg",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "profileImage",
+              "type": "file",
+              "uuid": "af367a3d-aba0-4557-a39c-60358008c883",
+              "src": "postman-cloud:///1f112d28-8637-4e90-8dfe-c49b3ccc17ff"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/manager/update-manager/69aa738f35f6177881cad29a",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "manager",
+            "update-manager",
+            "69aa738f35f6177881cad29a"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/register",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhNzM4ZjM1ZjYxNzc4ODFjYWQyOWEiLCJyb2xlIjoibWFuYWdlciIsImlhdCI6MTc3Mjc4OTY1MiwiZXhwIjoxNzcyNzg5OTUyfQ.saDaWEtnOG7cKvS_T5UMi6cyAxl-uzBDGY5XPOgf4dU",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "firstname",
+              "value": "rohit",
+              "type": "text",
+              "uuid": "93d6e56a-642c-4f61-bae9-17b1e792a437"
+            },
+            {
+              "key": "lastname",
+              "value": "sharma",
+              "type": "text",
+              "uuid": "c18d7971-0cc8-4397-8c44-eb071abd139c"
+            },
+            {
+              "key": "email",
+              "value": "rohit@test.in",
+              "type": "text",
+              "uuid": "c71fbc66-e4a9-40d6-8171-a04b447e4ae0"
+            },
+            {
+              "key": "password",
+              "value": "12345",
+              "type": "text",
+              "uuid": "ee12a64b-ccaf-4882-bbae-5b837d9dd7a1"
+            },
+            {
+              "key": "mobileNo",
+              "value": "98521639",
+              "type": "text",
+              "uuid": "9565bc19-524c-4d4d-b45e-118e593ebaee"
+            },
+            {
+              "key": "profileImage",
+              "type": "file",
+              "uuid": "67885b6b-4372-4bdc-817c-e0f8e3c3c983",
+              "src": "postman-cloud:///1f112d4c-bebc-48f0-8750-81b095b31032"
+            },
+            {
+              "key": "role",
+              "value": "employee",
+              "type": "text",
+              "uuid": "d297ceb3-6dd2-4ff1-bc56-2b5462bbbe60"
+            },
+            {
+              "key": "gender",
+              "value": "male",
+              "type": "text",
+              "uuid": "a4440098-7101-472f-915d-faebdb89ddc8"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/employee/delete-employee/69aa9ff18f39fd1f5648e6ed",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhNzM4ZjM1ZjYxNzc4ODFjYWQyOWEiLCJyb2xlIjoibWFuYWdlciIsImlhdCI6MTc3Mjc4OTk4MSwiZXhwIjoxNzcyNzkwMjgxfQ.RhweNPFEuw-d_CD4k1FRkkGCOW5D60eltKN5J5zexg8",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/employee/delete-employee/69aa9ff18f39fd1f5648e6ed",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "employee",
+            "delete-employee",
+            "69aa9ff18f39fd1f5648e6ed"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/employee/update-employee/69aa9ff18f39fd1f5648e6ed",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhNzM4ZjM1ZjYxNzc4ODFjYWQyOWEiLCJyb2xlIjoibWFuYWdlciIsImlhdCI6MTc3Mjc5MDU4NywiZXhwIjoxNzcyNzkwODg3fQ.HRVRsYAK5RjE_qeg4UMYALXoNUKX-Z5hpWVizcds-kk",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "profileImage",
+              "type": "file",
+              "uuid": "2828abd5-b39a-4f99-a297-44fdc80bfe40",
+              "src": "postman-cloud:///1f119416-8d6c-43f0-8453-089096d4013a"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/employee/update-employee/69aa9ff18f39fd1f5648e6ed",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "employee",
+            "update-employee",
+            "69aa9ff18f39fd1f5648e6ed"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/login",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"jay@test.in\",\r\n    \"password\": \"12345\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/employee/delete-employee/69aa9ff18f39fd1f5648e6ed",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhOWZiOThmMzlmZDFmNTY0OGU2ZTkiLCJyb2xlIjoiZW1wbG95ZWUiLCJpYXQiOjE3NzI3OTA5NzksImV4cCI6MTc3Mjc5MTI3OX0.GdOp9MeG6SnNLbo_9Kq235gdv7U0Lg2PNtyqdQc0d-4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/employee/delete-employee/69aa9ff18f39fd1f5648e6ed",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "employee",
+            "delete-employee",
+            "69aa9ff18f39fd1f5648e6ed"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/change-password",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhOWZiOThmMzlmZDFmNTY0OGU2ZTkiLCJyb2xlIjoiZW1wbG95ZWUiLCJpYXQiOjE3NzI3OTE3NTIsImV4cCI6MTc3Mjc5MjA1Mn0.3nBOFTiaAMrvb6wYNlvW56_O5H5d-ddMEm_xr4Vwvg0",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"oldpassword\":\"123456\",\r\n    \"newpassword\":\"12345\",\r\n    \"confirmpassword\":\"12345\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/change-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "change-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/profile",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhOWZiOThmMzlmZDFmNTY0OGU2ZTkiLCJyb2xlIjoiZW1wbG95ZWUiLCJpYXQiOjE3NzI3OTE4NDUsImV4cCI6MTc3Mjc5MjE0NX0.K9EEVTw5-fYpyPPEwfQf98lVxupQc74b-8EVnmQRPEg",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/profile",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "profile"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/employee/get-allemployee",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWFhNmI4Y2ZjNGU1YThlZjQzOWE0ZjUiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzI3OTE5MTEsImV4cCI6MTc3Mjc5MjIxMX0.52kIc0qSVsryMjDtwQNJwzwZhg8Bn3ngoH5uDHnepJE",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/employee/get-allemployee",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "employee",
+            "get-allemployee"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

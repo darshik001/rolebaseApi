@@ -1,5 +1,6 @@
 const userModel = require('../model/user.model')
-
+const path  = require('path')
+const fs = require('fs')
 exports.getAllAdmin = async(req,res)=>{
     try {
         let admins = await userModel.find({role:'admin',isDeleted:false})
@@ -28,7 +29,17 @@ exports.deleteAdmin = async(req,res)=>{
 exports.updateAdmin = async(req,res)=>{
     try {
         let id = req.params.id
-        let updateadmin = await userModel.findByIdAndUpdate(id,{...req.body},{new:true})
+        let user = await userModel.findById(id)
+       let profileImage = user.profileImage
+        if(req.file){
+            if(user.profileImage !==""){
+              let deletepath = path.join(__dirname,"..",user.profileImage)
+                await fs.unlinkSync(deletepath)
+            }
+
+            profileImage = `/uploads/${req.file.filename}`
+        }
+        let updateadmin = await userModel.findByIdAndUpdate(id,{...req.body,profileImage:profileImage},{new:true})
         if(!updateadmin){
             return res.json({message:"admin not found"})
         }

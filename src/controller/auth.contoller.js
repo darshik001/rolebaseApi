@@ -4,7 +4,8 @@ let bcrypt = require('bcrypt')
 let jwt  = require('jsonwebtoken')
 exports.registerUser = async(req,res)=>{
     try {
-         if(req.user.role == "admin" && req.body.role != "manager" ){
+         if(req.user.role == "admin" && req.body.role == "employee"){
+          
           return res.json({message:'Access Denide'})
          }
 
@@ -24,7 +25,7 @@ exports.registerUser = async(req,res)=>{
              imagepath = `/uploads/${req.file.filename}`
         }
         let haspassword = await bcrypt.hash(req.body.password,10)
-   let user = await userModel.create({...req.body,password:haspassword,profileimage:imagepath})
+   let user = await userModel.create({...req.body,password:haspassword,profileImage:imagepath})
 
    let message = {
         from:"darshikshekhada07@gmail.com",
@@ -94,7 +95,10 @@ exports.loginUser = async(req,res)=>{
         if(!user){
          return res.status(404).json({message:"user not found"})
         }
+         if(user.isActive == false){
+          return res.json({message:'Your Account UnActive'})
 
+         }
         if(user.isDeleted == true){
           return res.json({message:'Your Account has been Deleted'})
         }
